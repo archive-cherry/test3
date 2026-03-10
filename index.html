@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍒 CHERRY ARCHIVE | PRIVATE</title>
+    <style>
+        :root {
+            --main-pink: #ff4b5c;
+            --sub-pink: #fff0f3;
+            --soft-pink: #ffe3e8;
+        }
+
+        body {
+            background-color: var(--sub-pink);
+            margin: 0;
+            font-family: 'Apple SD Gothic Neo', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* [1] 입장 화면 */
+        #intro-screen {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        #intro-screen:hover { transform: scale(1.05); }
+        .cover-img {
+            width: 220px;
+            height: 220px;
+            background: white;
+            border: 5px solid var(--main-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+            box-shadow: 0 10px 20px rgba(255, 75, 92, 0.2);
+        }
+        .tap-text {
+            margin-top: 20px;
+            color: var(--main-pink);
+            font-weight: bold;
+            letter-spacing: 1px;
+            animation: blink 1.5s infinite;
+        }
+
+        /* [2] 메인 플레이리스트 화면 (숨김) */
+        #main-content {
+            display: none;
+            width: 340px;
+            background: white;
+            padding: 25px;
+            border-radius: 40px;
+            border: 3px solid var(--main-pink);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s;
+        }
+
+        .video-container {
+            width: 100%;
+            height: 190px;
+            background: #000;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 2px solid var(--soft-pink);
+        }
+
+        .song-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .song-item {
+            background: var(--soft-pink);
+            margin-bottom: 8px;
+            padding: 12px 18px;
+            border-radius: 15px;
+            color: var(--main-pink);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+        }
+
+        .song-item:hover {
+            background: var(--main-pink);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .song-item::before {
+            content: '🍒';
+            margin-right: 10px;
+            font-size: 0.8rem;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div id="intro-screen" onclick="checkPassword()">
+        <div class="cover-img">🍒</div>
+        <div class="tap-text">ENTER PASSWORD</div>
+    </div>
+
+    <div id="main-content">
+        <div class="video-container">
+            <iframe id="youtube-player" width="100%" height="100%" 
+                src="https://www.youtube.com/embed/videoseries?list=PLidxpD3XpZid8k-K_pM1NfKk90dY8U6_u" 
+                frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+
+        <div class="song-list">
+            <div class="song-item" onclick="changeVideo('H58vbez_m4E')">Night Walk Mix</div>
+            <div class="song-item" onclick="changeVideo('vH9v6-d7674')">Dreamy City Pop</div>
+            <div class="song-item" onclick="changeVideo('mAKsZ26SabQ')">Cherry High-teen</div>
+            <div class="song-item" onclick="changeVideo('L-H1E8-S-vA')">Deep Dawn Vocal</div>
+            <div class="song-item" onclick="changeVideo('3-76_k-7X0I')">Energetic Opening</div>
+        </div>
+        
+        <p style="text-align:center; color:#ffb3bc; font-size:10px; margin-top:20px; font-weight:bold;">PRIVATE ARCHIVE FOR YOU</p>
+    </div>
+
+    <script>
+        function checkPassword() {
+            // 비밀번호를 0000으로 설정
+            const password = prompt("비밀번호를 입력해주세요:");
+            
+            if (password === "0000") {
+                document.getElementById('intro-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+            } else if (password === null) {
+                // 취소 눌렀을 때 아무것도 안 함
+            } else {
+                alert("비밀번호가 틀렸습니다! 다시 확인해주세요 🍒");
+            }
+        }
+
+        function changeVideo(videoId) {
+            const player = document.getElementById('youtube-player');
+            player.src = "https://www.youtube.com/embed/" + videoId + "?autoplay=1";
+        }
+    </script>
+</body>
+</html>
